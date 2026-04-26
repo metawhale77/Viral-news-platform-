@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta-Whale Secret Data</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Courier New', Courier, monospace; background: #000; color: white; }
+        .screen { display: none; width: 100%; height: 100%; position: absolute; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .active { display: flex; }
+
+        /* Background 1: Red/Black Animated */
+        #v1 { background: radial-gradient(circle, #2a0000 0%, #000000 100%); }
+        .lines { position: absolute; width: 100%; height: 100%; opacity: 0.3; background: repeating-linear-gradient(0deg, transparent, transparent 1px, #ff0000 2px); animation: move 10s linear infinite; z-index: -1; }
+        @keyframes move { from { background-position: 0 0; } to { background-position: 0 1000px; } }
+
+        /* Button Red Animation */
+        .btn-red { background: #600; color: white; border: 2px solid #f00; padding: 15px 40px; font-size: 20px; border-radius: 5px; cursor: pointer; animation: pulse 1.5s infinite; text-transform: uppercase; margin-top: 20px; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } }
+
+        /* Hacker Screen */
+        #v2 { background: #000 url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); color: #0f0; }
+        .hacker-fade { position: absolute; width: 100%; height: 100%; background: url('https://i.imgur.com/vHqQpZ7.jpeg') center/cover; opacity: 0.1; z-index: -1; filter: grayscale(100%) contrast(150%); }
+        
+        .loading-text { font-size: 1.5rem; margin: 10px 0; text-shadow: 0 0 10px #0f0; }
+        .progress-bar { width: 300px; height: 5px; background: #111; border: 1px solid #0f0; margin-top: 10px; }
+        .progress-fill { width: 0%; height: 100%; background: #0f0; transition: width 4.5s linear; }
+
+        /* Final Screen */
+        #v3 { background: #000; color: red; }
+        .glitch { font-size: 2.5rem; font-weight: bold; animation: glitch 0.2s infinite; }
+        @keyframes glitch { 
+            0% { transform: translate(0); } 
+            20% { transform: translate(-3px, 3px); } 
+            40% { transform: translate(-3px, -3px); } 
+            60% { transform: translate(3px, 3px); } 
+            80% { transform: translate(3px, -3px); } 
+            100% { transform: translate(0); } 
+        }
+        .scary-face { font-size: 80px; margin-top: 30px; animation: scale 0.5s infinite alternate; }
+        @keyframes scale { from { transform: scale(1); } to { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div id="v1" class="screen active">
+        <div class="lines"></div>
+        <h1 style="max-width: 80%;">Here is some great data, click next to know it and enjoy.</h1>
+        <button class="btn-red" onclick="startHacking()">Next</button>
+    </div>
+
+    <div id="v2" class="screen">
+        <div class="hacker-fade"></div>
+        <div id="loading-box">
+            <div class="loading-text" id="status-msg">INITIALIZING BACKEND SERVER...</div>
+            <div class="progress-bar"><div id="fill" class="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="v3" class="screen">
+        <div class="glitch">CONGRATULATIONS!<br>YOU ARE HACKED SUCCESSFULLY</div>
+        <div class="scary-face">💀</div>
+        <p style="margin-top: 20px;">SYSTEM OVERRIDE COMPLETED 100%</p>
+        <button onclick="location.reload()" style="background: none; border: 1px solid red; color: red; padding: 5px 10px; margin-top: 50px;">Exit</button>
+    </div>
+
+    <script>
+        function startHacking() {
+            document.getElementById('v1').classList.remove('active');
+            document.getElementById('v2').classList.add('active');
+            runSequence();
+        }
+
+        async function runSequence() {
+            const msg = document.getElementById('status-msg');
+            const fill = document.getElementById('fill');
+
+            const steps = [
+                "WELCOME TO THE BACKEND SERVER...",
+                "YOUR DOB SYNCED...",
+                "YOUR NAME AND AGE SYNCED...",
+                "YOUR BANKING DETAILS SYNCED..."
+            ];
+
+            for (let i = 0; i < steps.length; i++) {
+                fill.style.width = "0%";
+                msg.innerHTML = steps[i];
+                // Trigger reflow for animation
+                void fill.offsetWidth; 
+                fill.style.width = "100%";
+                await new Promise(res => setTimeout(res, 5000));
+            }
+
+            document.getElementById('v2').classList.remove('active');
+            document.getElementById('v3').classList.add('active');
+        }
+    </script>
+</body>
+  </html>
+  
